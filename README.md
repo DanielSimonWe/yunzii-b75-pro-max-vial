@@ -30,6 +30,18 @@ Left as they are:
 
 One write. The tool does not erase the chip, does not write the other DFU areas, and does not repeat a write that did not finish cleanly.
 
+## Security
+
+This is the application that replaces the OpenRGB image. The points below are what this source does, and what it does not cover.
+
+- The keyboard debug console is off (`CONSOLE_ENABLE = no`). It does not print key reports.
+- The OpenRGB raw-HID command handlers are not in this firmware.
+- Display commands are checked before they are written on. Command `0x0A`, the bridge that forwarded host data to the radio for a module update, is rejected. Screen commands keep a length limit.
+- In wired USB mode the key report goes to USB. It is not also sent to the radio on that path. Bluetooth and 2.4 GHz still hand the report to the radio module.
+- The display chip, the radio module, and the 2.4 GHz receiver keep their original firmware. This review does not cover them.
+
+The Maple bootloader is unchanged. Holding Esc while plugging in still allows the application to be replaced.
+
 ## The window
 
 Clock, pictures, and the firmware write are in one window. Open the file for your system:
